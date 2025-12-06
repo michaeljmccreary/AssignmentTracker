@@ -6,7 +6,7 @@
       <% content_for :title, @assignment.title %>
 
       <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="page-title mb-0">📝 <%= @assignment.title %></h1>
+        <h1 class="page-title mb-0"><%= @assignment.title %></h1>
         <span class="badge <%= case @assignment.status
           when 'Completed' then 'bg-success'
           when 'In progress' then 'bg-warning'
@@ -21,11 +21,11 @@
           
           <div class="row mb-3">
             <div class="col-md-6">
-              <p class="mb-2"><strong>📚 Classroom:</strong> <%= @assignment.classroom.name %></p>
-              <p class="mb-2"><strong>📅 Due Date:</strong> <%= @assignment.due_date.strftime("%B %d, %Y") %></p>
+              <p class="mb-2"><strong>Classroom:</strong> <%= @assignment.classroom.name %></p>
+              <p class="mb-2"><strong>Due Date:</strong> <%= @assignment.due_date.strftime("%B %d, %Y") %></p>
             </div>
             <div class="col-md-6">
-              <p class="mb-2"><strong>⏰ Time Remaining:</strong> 
+              <p class="mb-2"><strong>Time Remaining:</strong> 
                 <% days_until = (@assignment.due_date - Date.today).to_i %>
                 <% if days_until < 0 %>
                   <span class="text-danger">Overdue by <%= days_until.abs %> days</span>
@@ -37,7 +37,7 @@
                   <span class="text-success"><%= days_until %> days</span>
                 <% end %>
               </p>
-              <p class="mb-2"><strong>📊 Status:</strong> <%= @assignment.status %></p>
+              <p class="mb-2"><strong>Status:</strong> <%= @assignment.status %></p>
             </div>
           </div>
 

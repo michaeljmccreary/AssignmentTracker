@@ -10,7 +10,7 @@
       <!-- Filter Section -->
       <div class="card home-card mb-4">
         <div class="card-body">
-          <h5 class="card-title mb-3">🔍 Filter Assignments</h5>
+          <h5 class="card-title mb-3">Filter Assignments</h5>
           <%= form_with url: assignments_path, method: :get, local: true do |f| %>
             <div class="row g-3">
               <div class="col-md-4">
@@ -65,7 +65,7 @@
                   when 'Not started' then '⚪'
                   when 'In progress' then '🟡'
                   when 'Completed' then '✅'
-                end %>
+                end %>              
                 <%= status %> (<%= status_assignments.count %>)
               </h4>
               
@@ -75,7 +75,7 @@
                     <div class="card home-card h-100">
                       <div class="card-body">
                         <div class="d-flex justify-content-between align-items-start mb-2">
-                          <h5 class="card-title mb-0">📝 <%= assignment.title %></h5>
+                          <h5 class="card-title mb-0"><%= assignment.title %></h5>
                           <span class="badge <%= case assignment.status
                             when 'Completed' then 'bg-success'
                             when 'In progress' then 'bg-warning'
@@ -85,8 +85,8 @@
                         
                         <p class="card-text mb-2">
                           <small class="text-muted">
-                            <strong>📚 Classroom:</strong> <%= assignment.classroom.name %><br>
-                            <strong>📅 Due:</strong> <%= assignment.due_date.strftime("%b %d, %Y") %>
+                            <strong>Classroom:</strong> <%= assignment.classroom.name %><br>
+                            <strong>Due:</strong> <%= assignment.due_date.strftime("%b %d, %Y") %>
                             <% days_until = (assignment.due_date - Date.today).to_i %>
                             <% if days_until < 0 %>
                               <span class="text-danger">(Overdue)</span>
@@ -150,7 +150,7 @@
       <% end %>
 
       <div class="text-center mt-4">
-        <%= link_to "🔙 Back to Classrooms", classrooms_path, class: "btn btn-secondary btn-lg" %>
+        <%= link_to "Back to Classrooms", classrooms_path, class: "btn btn-secondary btn-lg" %>
       </div>
     </div>
   </div>
