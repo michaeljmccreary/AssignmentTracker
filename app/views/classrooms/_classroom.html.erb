@@ -1,8 +1,10 @@
 <div id="<%= dom_id classroom %>" class="card home-card mb-3">
   <div class="card-body">
+  <!-- Classroom name as the card title -->
     <h5 class="card-title"><%= classroom.name %></h5>
     <p class="card-text">
       <small class="text-muted">
+      <!-- Classroom creation time -->
         Created <%= time_ago_in_words(classroom.created_at) %> ago
       </small>
     </p>

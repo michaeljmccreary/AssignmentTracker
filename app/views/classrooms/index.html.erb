@@ -7,6 +7,7 @@
 
       <h1 class="page-title mb-4">My Classrooms</h1>
 
+      <!-- Classrooms List -->
       <div class="row">
         <% @classrooms.each do |classroom| %>
           <div class="col-md-6 mb-4">
@@ -25,6 +26,7 @@
         <% end %>
       </div>
 
+      <!-- If no classrooms exist -->
       <% if @classrooms.empty? %>
         <div class="text-center py-5">
           <h3 class="text-muted">No classrooms yet!</h3>

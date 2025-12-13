@@ -40,17 +40,19 @@
 </div>
 
 <script>
+// JavaScript to handle progress range input and status selection
   const progressRange = document.getElementById('progressRange');
   const progressOutput = document.querySelector('output[for="progressRange"]');
   const statusSelect = document.getElementById('assignment_status');
-  
+
+  // Ensure elements exist before adding event listeners
   if (progressRange && progressOutput) {
     progressRange.addEventListener('input', function() {
       progressOutput.textContent = this.value + '%';
     });
   }
   
-  // Automatically set progress to 0% when "Not started" is selected
+  // Automatically set progress to 0% when "Not started" is selected or 100% when "Completed" is selected
   if (statusSelect && progressRange && progressOutput) {
     statusSelect.addEventListener('change', function() {
       if (this.value === 'Not started') {

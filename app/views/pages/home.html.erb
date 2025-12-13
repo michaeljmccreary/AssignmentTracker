@@ -6,13 +6,18 @@
     <div class="col-md-10">
       <div class="card shadow home-card">
         <div class="card-body">
+
+        <!-- if a user is signed in, show calendar with assignments -->
           <% if user_signed_in? %>
             <h3 class="mb-4">Your Assignment Calendar</h3>
 
             <div id="calendar"></div>
 
+            <!-- Script to display the calendar -->
             <script>
-              function initializeCalendar() {
+              function displayCalendar() {
+
+               // get calander data from assignments
                 var calendarEl = document.getElementById('calendar');
                 
                 if (!calendarEl) return;
@@ -29,7 +34,7 @@
                     },
                   <% end %>
                 ];
-
+                  
                 var calendar = new FullCalendar.Calendar(calendarEl, {
                   initialView: 'dayGridMonth',
                   headerToolbar: {
@@ -52,16 +57,19 @@
               }
 
               // Initialize on both DOMContentLoaded and turbo:load
-              document.addEventListener('DOMContentLoaded', initializeCalendar);
-              document.addEventListener('turbo:load', initializeCalendar);
+              document.addEventListener('DOMContentLoaded', displayCalendar);
+              document.addEventListener('turbo:load', displayCalendar);
             </script>
-
+            
+            <!-- If no assignments exist -->
             <% if @assignments.empty? %>
               <div class="text-center py-4 mt-3">
                 <p class="text-muted">You haven't added any assignments yet.</p>
                 <%= link_to "Add your first assignment", classrooms_path, class: "btn btn-success" %>
               </div>
             <% end %>
+            
+            <!-- if the user is not signed in, show app features -->
           <% else %>
             <h5 class="card-title">What Assignment Tracker does:</h5>
             <ul class="list-unstyled">
